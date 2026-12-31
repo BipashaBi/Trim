@@ -54,7 +54,7 @@ Set `DB_PASSWORD` in `.env`.
 docker compose up -d --build --wait
 ```
 
-Access the application at [localhost:3000](http://localhost:3000).
+Access the application at [localhost:3000](http://localhost:49748).
 
 ## Distributed Mode
 
