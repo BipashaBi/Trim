@@ -3,94 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Trim – Distributed URL Shortener in Java and Spring Boot</title>
-  <meta name="description" content="Tour Trim, a Java and Spring Boot URL shortener with QR codes and click analytics. Explore the PostgreSQL, Redis and Kafka architecture and k6 load tests.">
+
+  <meta name="description" content="Trim is a distributed URL shortener built with Java, Spring Boot, PostgreSQL, Redis and Kafka. Create short links, generate QR codes and track clicks.">
   <meta name="theme-color" content="#064e3b">
+
   <meta property="og:type" content="website">
   <meta property="og:title" content="Trim – Distributed URL Shortener">
-  <meta property="og:description" content="Explore the interface, system design and load tests behind a Java and Spring Boot URL shortener.">
+  <meta property="og:description" content="Shorten URLs, generate QR codes and track link performance with Trim.">
+
   <meta name="twitter:card" content="summary_large_image">
+
   <!-- deployment metadata -->
+
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="showcase.css">
-  <script src="showcase.js" defer></script>
 </head>
+
 <body id="top">
+
 <a class="skip" href="#main">Skip to content</a>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-  <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-5 0h10"/></symbol>
-  <symbol id="mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
-  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 3v17h17M9 15v-4m5 4V5m5 10V8"/></symbol>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0"
+     height="0"
+     style="position:absolute"
+     aria-hidden="true">
+
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M5 12h14m-6-6 6 6-6 6"/>
+  </symbol>
+
+  <symbol id="out" viewBox="0 0 24 24">
+    <path d="M6 18 18 6M6 6h12v12"/>
+  </symbol>
+
 </svg>
+
+<!-- Navigation -->
+
 <header>
   <nav class="wrap" aria-label="Main">
-    <a href="#top" class="brand"><img src="mark.svg" width="37" height="37" alt="">Trim</a>
-    <a class="jump" href="#tour">Product tour</a>
+
+    <a href="#top" class="brand">
+      <img src="mark.svg" width="37" height="37" alt="">
+      Trim
+    </a>
+
     <a class="jump" href="#architecture">Architecture</a>
     <a class="jump" href="#benchmarks">Benchmarks</a>
+
     <!-- repository link -->
+
   </nav>
 </header>
+
 <main id="main">
+
+  <!-- Hero -->
+
   <div class="wrap hero">
+
     <div>
       <p class="label">Distributed URL shortener</p>
-      <h1>Short links.<br><span>Better insights.</span></h1>
-      <p class="intro">Trim turns long URLs into short links and QR codes. Set an expiry, control who can open each link and see where clicks come from.</p>
+
+      <h1>
+        Short links.<br>
+        <span>Better insights.</span>
+      </h1>
+
+      <p class="intro">
+        Trim turns long URLs into short links and QR codes.
+        Set an expiry, control access and track clicks
+        from one dashboard.
+      </p>
+
       <div class="actions">
         <!-- app link -->
-        <a class="btn primary" href="#tour">Explore Trim <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="btn design" href="#architecture">How it works</a>
+        <a class="btn" href="#architecture">How it works</a>
       </div>
     </div>
-    <img src="network.svg" width="660" height="474" fetchpriority="high" alt="A Trim link connects to storage, redirects, analytics and QR codes.">
+
+    <img
+      src="network.svg"
+      width="660"
+      height="474"
+      fetchpriority="high"
+      alt="Trim URL shortening, storage, redirects and analytics architecture"
+    >
+
   </div>
+
+  <!-- Technology Stack -->
+
   <div class="stack">
-    <div class="wrap"><b>Built with</b><span>Java 21</span><span>Spring Boot</span><span>PostgreSQL</span><span>Redis</span><span>Kafka</span><span>Docker</span></div>
-  </div>
-  <section id="tour">
     <div class="wrap">
-      <div class="row">
-        <div><p class="label">Product tour</p><h2>Trim in action</h2></div>
-        <div class="choices" role="group" aria-label="Choose a screenshot">
-          <a href="desktop.png"><svg aria-hidden="true"><use href="#desktop"/></svg>Desktop</a>
-          <a href="mobile.png"><svg aria-hidden="true"><use href="#mobile"/></svg>Mobile</a>
-          <a href="dashboard.png"><svg aria-hidden="true"><use href="#chart"/></svg>Dashboard</a>
-        </div>
-      </div>
-      <figure>
-        <a href="desktop.png"><img src="desktop.png" width="1440" height="1024" loading="lazy" alt="Trim on desktop with a URL field and a Shorten button"></a>
-        <figcaption aria-live="polite">Paste a destination and create a link with a 30-day expiry as a guest.</figcaption>
-      </figure>
+      <b>Built with</b>
+      <span>Java 21</span>
+      <span>Spring Boot</span>
+      <span>PostgreSQL</span>
+      <span>Redis</span>
+      <span>Kafka</span>
+      <span>Docker</span>
     </div>
-  </section>
+  </div>
+
+  <!-- Architecture -->
+
   <section class="wrap" id="architecture">
+
     <p class="label">Architecture</p>
     <h2>How a redirect works</h2>
+
     <div class="steps">
-      <article><b>01</b><h3>Find the link</h3><p>Nginx routes the request to one of three Spring Boot replicas. Redis stores frequently used public links so the replicas can share lookups.</p></article>
-      <article><b>02</b><h3>Check access</h3><p>Trim checks the latest privacy, expiry and status in PostgreSQL on every request. A cached destination stays protected if its owner makes it private.</p></article>
-      <article><b>03</b><h3>Record the click</h3><p>Trim saves a click event before sending a 302 redirect. A background worker reads events from Kafka and counts each event once, even after a retry.</p></article>
+
+      <article>
+        <b>01</b>
+        <h3>Find the link</h3>
+        <p>
+          Nginx distributes requests across three Spring Boot
+          instances. Redis caches frequently accessed public links.
+        </p>
+      </article>
+
+      <article>
+        <b>02</b>
+        <h3>Check access</h3>
+        <p>
+          Trim validates privacy, expiration and link status
+          against PostgreSQL before every redirect.
+        </p>
+      </article>
+
+      <article>
+        <b>03</b>
+        <h3>Record the click</h3>
+        <p>
+          Trim saves each click event before redirecting.
+          A Kafka consumer processes analytics asynchronously
+          and prevents duplicate counts.
+        </p>
+      </article>
+
     </div>
+
     <!-- architecture link -->
+
   </section>
+
+  <!-- Benchmarks -->
+
   <section id="benchmarks">
     <div class="wrap">
+
       <p class="label">Benchmarks</p>
       <h2>Three replicas under load</h2>
-      <p>Eight virtual users requested the same short link for 15 seconds with k6. All three replicas and the load generator shared a two-core machine.</p>
+
+      <p>
+        Local k6 benchmark with eight virtual users,
+        three application replicas and a 15-second test
+        on a shared two-core machine.
+      </p>
+
       <dl>
-        <div><dt>Redirects</dt><dd>749</dd></div>
-        <div><dt>Cache hit rate</dt><dd>99.60%</dd></div>
-        <div><dt>95th percentile latency</dt><dd>318 ms</dd></div>
-        <div><dt>HTTP errors</dt><dd>0</dd></div>
+
+        <div>
+          <dt>Redirects</dt>
+          <dd>749</dd>
+        </div>
+
+        <div>
+          <dt>Cache hit rate</dt>
+          <dd>99.60%</dd>
+        </div>
+
+        <div>
+          <dt>95th percentile latency</dt>
+          <dd>318 ms</dd>
+        </div>
+
+        <div>
+          <dt>HTTP errors</dt>
+          <dd>0</dd>
+        </div>
+
       </dl>
+
       <!-- performance link -->
+
     </div>
   </section>
+
 </main>
-<footer class="wrap"><a href="#top" class="brand"><img src="mark.svg" width="30" height="30" alt="">Trim</a><a href="#top">Back to top ↑</a></footer>
+
+<!-- Footer -->
+
+<footer class="wrap">
+
+  <a href="#top" class="brand">
+    <img src="mark.svg" width="30" height="30" alt="">
+    Trim
+  </a>
+
+  <a href="#top">Back to top ↑</a>
+
+</footer>
+
 </body>
 </html>
