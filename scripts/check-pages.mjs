@@ -43,15 +43,8 @@ try {
       await page.setViewportSize({width,height:844})
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Overflow at '+width)
     }
-    for (const label of ['Mobile','Dashboard','Desktop']) {
-      const button = page.getByRole('button',{name:label})
-      await button.press('Enter')
-      assert.equal(await button.getAttribute('aria-pressed'),'true')
-      const photo = page.locator('figure img')
-      assert.equal(await photo.getAttribute('src'),label.toLowerCase()+'.png')
-      await photo.scrollIntoViewIfNeeded()
-      await photo.evaluate(img=>img.decode())
-    }
+    assert.equal(await page.locator('#tour').count(), 0)
+    assert.equal(await page.locator('a[href="#tour"]').count(), 0)
     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
     assert.deepEqual(results.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),[])
     assert.deepEqual(errors,[])
