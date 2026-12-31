@@ -28,7 +28,8 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:pages
       - run: npm test
-      - run: npm run lighthouse:all
+      - name: Run Lighthouse with the runner's system Chrome
+        run: CHROME_PATH="$(command -v google-chrome)" npm run lighthouse:all
       - uses: actions/upload-artifact@v4
         if: always()
         with:
