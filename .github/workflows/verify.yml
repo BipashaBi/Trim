@@ -1,0 +1,52 @@
+name: Trim verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: ./mvnw -B verify
+      - run: |
+          echo "DB_PASSWORD=$(openssl rand -hex 18)" >> "$GITHUB_ENV"
+          echo "TRIM_ADMIN_PASSWORD=$(openssl rand -hex 18)" >> "$GITHUB_ENV"
+          echo "TRIM_ADMIN_EMAIL=admin@example.test" >> "$GITHUB_ENV"
+          echo "TRIM_PUBLIC_BASE_URL=http://localhost:3000" >> "$GITHUB_ENV"
+          echo "TRIM_SECURE_COOKIE=false" >> "$GITHUB_ENV"
+      - run: |
+          docker compose up -d --wait db
+          java -jar target/trim-1.0.0.jar > runner.log 2>&1 &
+          echo $! > runner.pid
+          curl --retry 30 --retry-delay 2 --retry-connrefused -fsS http://localhost:3000/actuator/health/readiness
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:pages
+      - run: npm test
+      - run: npm run lighthouse:all
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Trim-audits
+          path: reports/lighthouse/
+      - run: |
+          kill "$(cat runner.pid)"
+          docker compose -f compose.distributed.yaml build trim1
+      - name: Smoke test the production container
+        run: |
+          docker run -d --rm --network host --name trim-prod -e DB_PASSWORD \
+            -e PORT=3155 -e SPRING_PROFILES_ACTIVE=prod -e SPRING_DATASOURCE_USERNAME=trim \
+            -e SPRING_DATASOURCE_URL=jdbc:postgresql://127.0.0.1/trim \
+            -e RENDER_EXTERNAL_URL=https://trim.example -e TRIM_GOOGLE_SITE_VERIFICATION=test-proof \
+            -e JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=2 -Xmx256m -XX:MaxMetaspaceSize=160m -Xss512k" trim:local
+          trap 'docker stop trim-prod' EXIT
+          curl --retry 45 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:3155/actuator/health/readiness
+          node scripts/check-prod.mjs
+      - run: |
+          docker compose -f compose.distributed.yaml up -d --wait --wait-timeout 300
+          CHECK_LIMIT=1 OUTAGES=1 node tests/cluster.cjs

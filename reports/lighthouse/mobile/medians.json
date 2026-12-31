@@ -1,0 +1,68 @@
+{
+  "landing": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "largest-contentful-paint": 1120.3287,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0.777849999999944,
+    "first-contentful-paint": 996.4443000000001,
+    "total-byte-weight": 9956
+  },
+  "login": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "largest-contentful-paint": 999.0595000000001,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 999.0595000000001,
+    "total-byte-weight": 8474
+  },
+  "register": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "largest-contentful-paint": 1022.6368,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 1022.6368,
+    "total-byte-weight": 8536
+  },
+  "dashboard": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "largest-contentful-paint": 672.5767732299805,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 657.592146459961,
+    "total-byte-weight": 2477
+  },
+  "links": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "largest-contentful-paint": 703.7285732299805,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 20.469253540039062,
+    "first-contentful-paint": 668.243946459961,
+    "total-byte-weight": 2216
+  },
+  "analytics": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "largest-contentful-paint": 751.7702232299805,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 149,
+    "first-contentful-paint": 728.285596459961,
+    "total-byte-weight": 2372
+  }
+}

@@ -1,0 +1,29 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.726 s -- in com.bipasha.trim.ratelimit.RateLimiterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.bipasha.trim.analytics.ClicksTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.477 s -- in com.bipasha.trim.DomainTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 39.60 s -- in com.bipasha.trim.DatabaseTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 37.20 s -- in com.bipasha.trim.DistributedTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+  ✓  1 [chromium] › tests/e2e/trim.spec.js:24:1 › guest, keyboard and QR download (6.5s)
+  ✓  2 [chromium] › tests/e2e/trim.spec.js:63:1 › form works without scripting (1.5s)
+  ✓  3 [chromium] › tests/e2e/trim.spec.js:72:1 › owner lifecycle and private access (30.4s)
+  ✓  4 [chromium] › tests/e2e/trim.spec.js:114:1 › administrator routes (11.1s)
+  4 passed (52.6s)
+  ✓  1 [firefox] › tests/e2e/trim.spec.js:24:1 › guest, keyboard and QR download (8.1s)
+  ✓  2 [firefox] › tests/e2e/trim.spec.js:63:1 › form works without scripting (2.2s)
+  ✓  3 [firefox] › tests/e2e/trim.spec.js:72:1 › owner lifecycle and private access (10.8s)
+  ✓  4 [firefox] › tests/e2e/trim.spec.js:114:1 › administrator routes (8.2s)
+  4 passed (32.9s)
+  ✓  1 [webkit] › tests/e2e/trim.spec.js:24:1 › guest, keyboard and QR download (4.3s)
+  ✓  2 [webkit] › tests/e2e/trim.spec.js:63:1 › form works without scripting (845ms)
+  ✓  3 [webkit] › tests/e2e/trim.spec.js:72:1 › owner lifecycle and private access (9.8s)
+  ✓  4 [webkit] › tests/e2e/trim.spec.js:114:1 › administrator routes (2.4s)
+  4 passed (20.2s)
+
+Chromium repeat on the final packaged Docker image
+  ✓  1 [chromium] › tests/e2e/trim.spec.js:24:1 › guest, keyboard and QR download (16.3s)
+  ✓  2 [chromium] › tests/e2e/trim.spec.js:63:1 › form works without scripting (6.0s)
+  ✓  3 [chromium] › tests/e2e/trim.spec.js:72:1 › owner lifecycle and private access (35.7s)
+  ✓  4 [chromium] › tests/e2e/trim.spec.js:114:1 › administrator routes (10.6s)
+  4 passed (1.2m)

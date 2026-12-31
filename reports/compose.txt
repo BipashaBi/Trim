@@ -1,0 +1,8 @@
+consumer Up 2 minutes (healthy)
+db Up 7 minutes (healthy)
+kafka Up 2 minutes
+proxy Up 4 minutes
+redis Up 2 minutes (healthy)
+trim1 Up 2 minutes (healthy)
+trim2 Up 2 minutes (healthy)
+trim3 Up 2 minutes (healthy)

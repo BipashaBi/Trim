@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+<meta charset="utf-8">
+<meta th:if="${_csrf != null}" name="csrf" th:content="${_csrf.token}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${home ? 'Trim – ' + title : title + ' | Trim'}">Trim</title>
+<meta name="description" th:content="${description}">
+<meta th:if="${!home}" name="robots" content="noindex,nofollow">
+<meta property="og:title" th:content="${home ? 'Trim – ' + title : title + ' | Trim'}">
+<meta property="og:description" th:content="${description}">
+<meta property="og:type" content="website">
+<th:block th:if="${home}">
+<meta th:unless="${#strings.isEmpty(verification)}" name="google-site-verification" th:content="${verification}">
+<meta name="theme-color" content="#064e3b">
+<meta property="og:site_name" content="Trim">
+<meta property="og:url" th:content="${origin + '/'}">
+<meta property="og:image" th:content="${origin + '/trim-share.png'}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trim URL shortener and link analytics">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" th:content="${'Trim – ' + title}">
+<meta name="twitter:description" th:content="${description}">
+<meta name="twitter:image" th:content="${origin + '/trim-share.png'}">
+<script type="application/ld+json" th:inline="javascript">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"WebSite","name":"Trim","alternateName":"Trim URL Shortener","url":[[${origin + '/'}]]},
+    {"@type":"WebApplication","name":"Trim","url":[[${origin + '/'}]],
+     "description":[[${description}]],"image":[[${origin + '/trim-share.png'}]],
+     "applicationCategory":"UtilitiesApplication","operatingSystem":"Any",
+     "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  ]
+}
+</script>
+</th:block>
+<link th:if="${home}" rel="canonical" th:href="${origin + '/'}">
+<link rel="icon" th:href="@{/mark.svg}">
+<link rel="stylesheet" th:href="@{/trim.css}">
+<noscript><link rel="stylesheet" th:href="@{/noscript.css}"></noscript>
+<script type="module" th:src="@{/trim.js}"></script>
+</head>
+<body>
+<a th:fragment="brand" class="brand" href="/"><img th:src="@{/mark.svg}" width="38" height="38" alt="">Trim</a>
+<header th:fragment="nav">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap row">
+<a th:replace="~{frame::brand}"></a>
+<button class="toggle plain" aria-expanded="false" aria-controls="menu" aria-label="Navigation menu"><svg width="24" height="24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+<nav id="menu"><a href="/#features">Features</a><a href="/#steps">How it works</a>
+<th:block th:if="${viewer == null}"><a href="/login">Sign in</a><a class="btn" href="/register">Get Started</a></th:block>
+<a th:unless="${viewer == null}" class="btn" href="/dashboard">Dashboard</a></nav>
+</div>
+</header>
+<div th:fragment="result" class="result panel" id="result" th:if="${created != null}">
+<strong>Link created</strong>
+<p class="truncate" th:text="${created.originalUrl}"></p>
+<a class="short" th:href="${created.shortUrl}" th:text="${created.shortUrl}"></a>
+<p th:text="${created.expiryLabel()}"></p>
+<div class="actions">
+<button type="button" class="copy" th:attr="data-copy=${created.shortUrl}">Copy</button>
+<a class="btn light" th:href="${created.shortUrl}" target="_blank" rel="noopener">Open link <svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 14 14 2M4 2h10v10"/></svg></a>
+<a class="btn light" th:href="@{/s/{code}/qr(code=${created.shortCode})}" download>Download QR code</a>
+</div>
+</div>
+</body></html>

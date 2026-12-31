@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{frame::head}"></head>
+<body class="surface"><header th:replace="~{frame::nav}"></header>
+<main id="main" class="panel formbox auth">
+<h1 th:text="${title}"></h1>
+<p role="alert" class="error" th:if="${message}" th:text="${message}"></p>
+<p role="status" th:if="${param.registered}">Account created. Sign in to continue.</p>
+<form method="post" th:action="${signup ? '/register' : '/login'}">
+<label th:if="${signup}">Name<input name="name" maxlength="80" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
+<label>Password<input name="password" type="password" th:minlength="${signup ? 10 : 1}" maxlength="72" required th:autocomplete="${signup ? 'new-password' : 'current-password'}"></label>
+<small th:if="${signup}">Use at least 10 characters, up to 72 bytes.</small>
+<button th:text="${signup ? 'Create account' : 'Sign in'}"></button>
+</form>
+<p th:if="${signup}">Already registered? <a href="/login">Sign in</a></p>
+<p th:unless="${signup}">New to Trim? <a href="/register">Create an account</a></p>
+</main></body></html>

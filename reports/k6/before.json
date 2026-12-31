@@ -1,0 +1,17 @@
+{
+  "trim1": {
+    "requests": 78,
+    "hits": 78,
+    "misses": 0
+  },
+  "trim2": {
+    "requests": 78,
+    "hits": 78,
+    "misses": 0
+  },
+  "trim3": {
+    "requests": 77,
+    "hits": 76,
+    "misses": 1
+  }
+}

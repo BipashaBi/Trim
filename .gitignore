@@ -1,0 +1,13 @@
+target/
+node_modules/
+.env
+.lighthouseci/
+test-results/
+playwright-report/
+*.log
+.idea/
+.vscode/
+reports/lighthouse/*/*.html
+reports/lighthouse/*/*.json
+!reports/lighthouse/*/medians.json
+_site/

@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Request unavailable | Trim</title><link rel="stylesheet" th:href="@{/trim.css}"></head>
+<body><main class="hero"><a th:replace="~{frame::brand}"></a><h1 th:text="${status}"></h1>
+<p th:text="${reason ?: 'This request could not be completed.'}"></p><a class="btn" href="/">Return to Trim</a></main></body></html>

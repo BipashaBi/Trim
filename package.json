@@ -1,0 +1,12 @@
+{
+ "name":"trim","private":true,
+ "scripts":{
+   "build:pages":"node scripts/build-pages.mjs",
+   "test:pages":"node scripts/check-pages.mjs",
+   "test":"playwright test",
+   "lighthouse:mobile":"node tests/audit.cjs mobile",
+   "lighthouse:desktop":"node tests/audit.cjs desktop",
+   "lighthouse:all":"npm run lighthouse:mobile && npm run lighthouse:desktop"
+ },
+ "devDependencies":{"@playwright/test":"^1.55.0","@axe-core/playwright":"^4.10.3","@lhci/cli":"^0.15.1","puppeteer-core":"^24.16.0"}
+}

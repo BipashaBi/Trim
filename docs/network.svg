@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 474" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <pattern id="grid" width="60" height="34" patternUnits="userSpaceOnUse">
+   <path d="M0 0 60 34M0 34 60 0" stroke="#cbe5d9" stroke-width=".85"/>
+   <circle r="2.4" cx="30" cy="17" fill="#b0d9c7"/>
+  </pattern>
+  <radialGradient id="fade"><stop offset=".54" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="edge"><rect width="660" height="474" fill="url(#fade)"/></mask>
+  <linearGradient id="side"><stop stop-color="#ddf2e9"/><stop offset=".49" stop-color="#edf9f4"/><stop offset=".51" stop-color="#b4dacc"/><stop offset="1" stop-color="#e0efe7"/></linearGradient>
+  <linearGradient id="deep"><stop stop-color="#066046"/><stop offset=".49" stop-color="#064e3b"/><stop offset=".51" stop-color="#012c22"/><stop offset="1" stop-color="#075840"/></linearGradient>
+  <linearGradient id="top" x2="1" y2="1"><stop stop-color="#07835c"/><stop offset="1" stop-color="#034634"/></linearGradient>
+  <filter id="shadow" x="-50%" width="200%" y="-50%" height="230%"><feGaussianBlur stdDeviation="9"/></filter>
+  <path id="tile" d="M-89-8 -14-50Q0-58 14-50L89-8Q103 0 89 8L14 50Q0 58-14 50L-89 8Q-103 0-89-8Z"/>
+  <path id="body" d="M-96 0V16Q-96 21-89 25L-14 67Q0 75 14 67L89 25Q96 21 96 16V0Z"/>
+  <g id="base">
+   <use href="#tile" y="29" fill="#176a4e" opacity=".2" filter="url(#shadow)"/>
+   <use href="#body" fill="url(#side)" stroke="#85bba8"/>
+   <use href="#tile" fill="white" stroke="#a3cdbb"/>
+  </g>
+  <path id="lines" d="m330 102-94 53q-14 8 0 16l94 53 94-53q14-8 0-16l-94-53M119 244l94 53q13 8 27 0l90-51 90 51q14 8 28 0l94-53M330 408 119 288v-78L330 90l212 120v78Z"/>
+  <g id="node"><circle r="7" fill="white" stroke="#259975" stroke-width="2"/><circle r="3.5" fill="#067654"/></g>
+  <g id="server">
+    <use href="#body" fill="url(#deep)" stroke="#013a2b"/>
+    <use href="#tile" fill="url(#top)" stroke="#168360"/>
+    <path d="M-77 23l20 11" stroke="#74e4b3" stroke-width="3"/>
+    <path d="M64 30l1-.5m6-3 1-.5m6-3 1-.5" stroke="#72f4bb" stroke-width="3"/>
+  </g>
+ </defs>
+ <g mask="url(#edge)"><rect width="660" height="474" fill="#f5fcf8"/><rect width="660" height="474" fill="url(#grid)"/></g>
+ <g transform="translate(0 5)">
+ <use href="#lines" stroke="#99d3ba" stroke-width="3.5"/>
+ <use href="#lines" stroke="#0a8e65" stroke-width="2.5" stroke-dasharray="5 11"/>
+ <path d="M120 243H535M330 90V405" stroke="#b0ddcb" stroke-width="8"/>
+ <path d="M120 243H535M330 90V405" stroke="#047857" stroke-width="2.5"/>
+ <use href="#node" x="202" y="243"/><use href="#node" x="458" y="243"/>
+ <use href="#node" x="245" y="360"/><use href="#node" x="415" y="360"/>
+ <use href="#node" x="192" y="168"/><use href="#node" x="468" y="168"/>
+ <g transform="translate(330 65) scale(.92)">
+   <use href="#base"/>
+   <g stroke="#065a42" stroke-width="3.5" fill="#ddf8e9">
+   <path d="M-25-16v32a25 10 0 0 0 50 0v-32"/>
+   <path d="M-25-1a25 10 0 0 0 50 0"/>
+   <ellipse cy="-16" rx="25" ry="10" fill="#a6eac8"/>
+   </g>
+ </g>
+ <g transform="translate(108 211) scale(.9)">
+   <use href="#base"/>
+   <g transform="translate(-1 -1) rotate(7)" stroke="#065a42" stroke-width="4">
+   <path d="M-19-25 27 1 7 7 0 27Z" fill="#b9f7d9"/><path d="m-34-9-11 3m18-25-10-9m33 7 3-9"/>
+   </g>
+ </g>
+ <g transform="translate(552 211) scale(.9)">
+   <use href="#base"/>
+   <g stroke="#065a42" stroke-width="3">
+    <path fill="#ddfbec" d="M-31 11V-5h14v16m11 0V-15H8v26m11 0V-28h14v39Z"/>
+    <path fill="#70d8ac" d="M19 11V-28h14v39Z"/>
+    <path d="M-38 16h77"/>
+   </g>
+ </g>
+ <g transform="translate(330 384) scale(.9)">
+   <use href="#base"/>
+   <g transform="matrix(.86 .48 -.86 .48 0 0)" stroke="#04523e" stroke-width="5">
+    <path d="M-32-32h24v24h-24zM9-32h24v24H9zM-32 9h24v24h-24z"/>
+    <path stroke-width="7" d="M-20-20h1m39 0h1m-41 41h1M8 8h12v13h13M8 22v10m23-24v1m-11 23h2"/>
+   </g>
+ </g>
+ <g transform="translate(330 248) scale(1.45)">
+  <use href="#tile" y="29" fill="#135d46" opacity=".26" filter="url(#shadow)"/>
+  <use href="#server" y="4"/>
+  <use href="#server" y="-20"/>
+  <use href="#server" y="-44"/>
+  <g transform="translate(0 -44) scale(1.1 .74) rotate(10)" stroke="white" stroke-width="8">
+   <path d="M-21-1-28 6a14 14 0 0 0 20 20L3 15Q11 7 6 1M21 1 28-6A14 14 0 0 0 8-26L-3-15Q-11-7-6-1"/>
+   <path stroke="#92f6c7" d="M-10 10 10-10"/>
+  </g>
+ </g>
+ </g>
+</svg>

@@ -1,0 +1,60 @@
+spring:
+  application.name: trim
+  profiles.default: dev
+  datasource:
+    url: jdbc:postgresql://localhost/trim
+    username: trim
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 12
+      connection-timeout: 3000
+      connection-init-sql: SET TIME ZONE 'UTC'
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties.hibernate.jdbc.time_zone: UTC
+  data.redis:
+    repositories.enabled: false
+    timeout: 350ms
+    connect-timeout: 500ms
+  web.resources:
+    chain.strategy.content:
+      enabled: true
+      paths: /**
+    cache.cachecontrol.max-age: 1d
+  jackson.deserialization.fail-on-unknown-properties: true
+server:
+  port: 3000
+  shutdown: graceful
+  compression:
+    enabled: true
+    min-response-size: 512
+    mime-types: text/html,text/css,application/javascript,text/javascript,application/json,image/svg+xml
+  servlet.session:
+    timeout: 30m
+    cookie:
+      http-only: true
+      same-site: lax
+      secure: ${TRIM_SECURE_COOKIE:false}
+management:
+  endpoints.web.exposure.include: health,metrics
+  endpoint.health:
+    probes.enabled: true
+    group.readiness.include: readinessState,db
+    show-details: when_authorized
+    roles: ADMIN
+logging.structured.format.console: logstash
+trim:
+  google-site-verification: ${TRIM_GOOGLE_SITE_VERIFICATION:}
+  public-base-url: ${TRIM_PUBLIC_BASE_URL:http://localhost:3000}
+  code-length: 7
+  guest-days: 30
+  guest-limit: 10
+  user-limit: 100
+  redirect-limit: 600
+  cache-seconds: 300
+  admin-email: ${TRIM_ADMIN_EMAIL:}
+  admin-password: ${TRIM_ADMIN_PASSWORD:}
+springdoc.swagger-ui:
+  csrf.enabled: true
+  disable-swagger-default-url: true

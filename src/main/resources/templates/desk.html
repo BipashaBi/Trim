@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{frame::head}"></head>
+<body class="workspace">
+<a class="skip" href="#main">Skip to content</a>
+<aside><div class="row"><a th:replace="~{frame::brand}"></a>
+<button class="toggle" aria-expanded="false" aria-controls="menu">Menu</button></div>
+<nav id="menu">
+<a href="/dashboard"  th:attr="aria-current=${section=='dashboard' ? 'page' : null}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+<a href="/links"  th:attr="aria-current=${section=='links' ? 'page' : null}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13q3 3 6 0l4-4q4-8-5-6l-3 3M14 11q-3-3-6 0l-4 4q-4 8 5 6l3-3"/></svg>My Links</a>
+<a href="/create"  th:attr="aria-current=${section=='create' ? 'page' : null}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Create Link</a>
+<a href="/analytics"  th:attr="aria-current=${section=='analytics' ? 'page' : null}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18h17M9 16v-5m5 5V5m5 11V8"/></svg>Analytics</a>
+<a href="/settings"  th:attr="aria-current=${section=='settings' ? 'page' : null}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7m5 0h6M3 17h3m5 0h10M10 5h5v4h-5zM6 15h5v4H6z"/></svg>Settings</a>
+<a href="/admin" th:if="${viewer.admin()}" th:attr="aria-current=${section=='admin' ? 'page' : null}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z"/></svg>Platform</a>
+<a href="/admin/users" th:if="${viewer.admin()}" th:attr="aria-current=${section=='users' ? 'page' : null}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21q1-12 16 0"/></svg>Accounts</a>
+<a href="/admin/logs" th:if="${viewer.admin()}" th:attr="aria-current=${section=='logs' ? 'page' : null}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/></svg>Audit log</a>
+<form th:action="@{/logout}" method="post"><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H4v18h6M10 12h11m-5-5 5 5-5 5"/></svg>Sign Out</button></form>
+</nav></aside>
+<main class="desk" id="main">
+<div class="row"><h1 th:text="${title}"></h1>
+<a class="btn" href="/create" th:if="${section=='links' or section=='dashboard'}">+ Create Link</a>
+<a class="btn light" href="/export" th:if="${section=='links'}">Export links as CSV</a>
+<span th:if="${health}" class="badge" th:text="|System health · ${health}|"></span>
+</div>
+<p class="error" role="alert" th:if="${message}" th:text="${message}"></p>
+<th:block th:if="${section=='create' or section=='edit'}">
+<div class="panel formbox"><h2 th:text="${link==null ? 'Shorten a URL' : link.shortUrl}"></h2>
+<form th:action="@{/save}" method="post">
+<input th:if="${link}" type="hidden" name="id" th:value="${link.id}">
+<label>Destination URL<input name="originalUrl" type="url" required placeholder="https://example.com" maxlength="2048" th:value="${message!=null ? param.originalUrl : link?.originalUrl}"></label>
+<label th:unless="${link}">Custom alias (optional)<input name="alias" minlength="3" maxlength="32" pattern="[a-zA-Z0-9_\-]{3,32}" th:value="${message!=null ? param.alias : ''}"><small>3–32 letters, numbers, dashes or underscores.</small></label>
+<label>Expiration (UTC)<input name="expiry" type="datetime-local" th:value="${link?.expiresAt!=null ? #strings.substring(link.expiresAt.toString(),0,16) : ''}"><small>Leave blank for no expiration.</small></label>
+<label><input name="privacy" type="checkbox" th:checked="${message!=null ? param.privacy!=null : link?.isPrivate==true}">Private · only I can open it</label>
+<label th:if="${link}"><input name="active" type="checkbox" th:checked="${link.active}">Enabled</label>
+<button th:text="${link==null ? 'Create link' : 'Save changes'}"></button>
+</form></div>
+<div aria-live="polite"><div th:replace="~{frame::result}"></div></div>
+</th:block>
+<div th:if="${section=='settings'}" class="panel formbox">
+<h2>Account details</h2><p th:text="${viewer.email}"></p>
+<form th:action="@{/settings}" method="post"><label>Name<input name="name" required maxlength="80" th:value="${viewer.name}"></label><button>Save changes</button></form>
+<p role="status" th:if="${param.saved}">Changes saved.</p></div>
+<th:block th:if="${stats}">
+<div class="metrics" th:unless="${section=='analytics'}">
+<div class="panel">Total links<strong th:text="${stats.links}"></strong></div>
+<div class="panel">Total clicks<strong th:text="${stats.clicks}"></strong></div>
+<div class="panel">Active<strong th:text="${stats.active}"></strong></div>
+<div class="panel">Expired<strong th:text="${stats.expired}"></strong></div>
+</div>
+<th:block th:if="${section=='analytics'}">
+<a th:if="${link}" th:href="${link.shortUrl}" th:text="${link.shortUrl}"></a>
+<div class="metrics">
+<div class="panel">Total clicks<strong th:text="${stats.clicks}"></strong></div>
+<div class="panel">Today<strong th:text="${stats.today}"></strong></div>
+<div class="panel">Last 7 days<strong th:text="${stats.week}"></strong></div>
+<div class="panel">Last 30 days<strong th:text="${stats.month}"></strong></div>
+</div>
+<div class="row"><form class="actions" action="/analytics">
+<input type="hidden" th:if="${link}" name="id" th:value="${link.id}">
+<label><span class="sr">Date range</span><select name="days">
+<option th:each="n:${ {7,30,90} }" th:value="${n}" th:selected="${days==n}" th:text="|Last ${n} days|"></option>
+</select></label><button>Apply</button></form>
+<a class="btn light" th:href="@{/export(days=${days},id=${link?.id})}">Export daily CSV</a></div>
+</th:block>
+<section class="panel chart">
+<div class="row"><h2>Click activity</h2><span class="muted" th:text="|Last ${stats.daily.size()} days · UTC|"></span></div>
+<p th:if="${stats.clicks==0}">No clicks yet. Activity will appear here when someone opens a link.</p>
+<div th:unless="${stats.clicks==0}">
+<div class="muted" th:text="|Scale · 0 to ${peak} clicks|"></div>
+<svg viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="Daily clicks. Exact values are in the daily breakdown below.">
+<path stroke="#dce7e2" fill="none" d="M0 10h600M0 45h600M0 80h600M0 115h600M0 150h600"/>
+<polygon fill="#ddf6eb" th:attr="points=|0,150 ${points} 600,150|"/>
+<polyline fill="none" stroke="#047857" stroke-width="3" vector-effect="non-scaling-stroke" th:attr="points=${points}"/></svg>
+<div class="row muted"><span th:text="${stats.daily[0].day}"></span><span>Today</span></div></div>
+<details><summary>Daily breakdown</summary>
+<table><thead><tr><th>Date (UTC)</th><th>Clicks</th></tr></thead>
+<tbody><tr th:each="p:${stats.daily}"><td th:text="${p.day}"></td><td th:text="${p.clicks}"></td></tr></tbody></table></details>
+</section>
+<div class="groups" th:if="${section=='analytics'}">
+<section class="panel"><h2>Most visited links</h2>
+<p th:if="${stats.top.isEmpty()}">No data in this period.</p>
+<div class="row" th:each="v:${stats.top}"><span th:text="${v.label}"></span><strong th:text="${v.clicks}"></strong></div></section>
+<section class="panel"><h2>Devices</h2>
+<p th:if="${stats.devices.isEmpty()}">No data in this period.</p>
+<div class="row" th:each="v:${stats.devices}"><span th:text="${v.label}"></span><strong th:text="${v.clicks}"></strong></div></section>
+<section class="panel"><h2>Browsers</h2>
+<p th:if="${stats.browsers.isEmpty()}">No data in this period.</p>
+<div class="row" th:each="v:${stats.browsers}"><span th:text="${v.label}"></span><strong th:text="${v.clicks}"></strong></div></section>
+<section class="panel"><h2>Top referrers</h2>
+<p th:if="${stats.referrers.isEmpty()}">No data in this period.</p>
+<div class="row" th:each="v:${stats.referrers}"><span th:text="${v.label}"></span><strong th:text="${v.clicks}"></strong></div></section>
+</div></th:block>
+<section class="listing panel" th:if="${records}">
+<div class="row"><h2 th:text="${section=='dashboard' ? 'Recent links' : section=='users' ? 'Users' : section=='logs' ? 'Events' : 'Links'}"></h2><span th:text="|${records.total} results|"></span></div>
+<form class="filters" th:action="${path}">
+<label><span class="sr">Search</span><input name="q" type="search" th:value="${search.q}" maxlength="100" placeholder="Search"></label>
+<label th:unless="${section=='logs'}"><span class="sr">Filter</span><select name="filter">
+<option value="">All statuses</option>
+<option th:each="f:${section=='users' ? {'active','disabled'} : {'active','expired','disabled','public','private','blocked'}}" th:value="${f}" th:text="${#strings.capitalize(f)}" th:selected="${search.filter==f}"></option></select></label>
+<label th:unless="${section=='logs' or section=='users'}"><span class="sr">Sort</span><select name="sort">
+<option value="newest">Newest</option><option value="oldest" th:selected="${search.sort=='oldest'}">Oldest</option><option value="clicks" th:selected="${search.sort=='clicks'}">Most clicks</option></select></label>
+<button>Search</button><a class="btn light" th:href="${path}">Reset</a></form>
+<p th:if="${records.items.isEmpty()}">No matching records.</p>
+<article class="item" th:each="l:${records.items}">
+<th:block th:if="${section=='users'}"><div class="row"><h3 th:text="${l.name}"></h3><span th:text="${l.enabled ? 'Active' : 'Disabled'}"></span></div>
+<p th:text="|${l.email} · ${l.role}|"></p>
+<form th:if="${!l.admin()}" method="post" th:action="@{/admin/users/{id}(id=${l.id})}" data-confirm="Change account access?"><button name="active" th:value="${!l.enabled}" th:text="${l.enabled ? 'Disable account' : 'Enable account'}"></button></form></th:block>
+<th:block th:if="${section=='logs'}"><h3 th:text="|${l.action} · ${l.resource} #${l.id}|"></h3><p th:text="|Actor ${l.actor ?: 'Guest'} · ${l.time}|"></p></th:block>
+<th:block th:unless="${section=='logs' or section=='users'}">
+<div class="row"><h3><a th:href="${l.shortUrl}" th:text="${l.shortUrl}" target="_blank" rel="noopener"></a></h3><span class="badge" th:attr="data-state=${l.status()}" th:text="${l.status()}"></span></div>
+<p th:text="${l.originalUrl ?: 'Private destination'}"></p>
+<div class="actions"><strong th:unless="${section=='admin' and l.isPrivate}" th:text="|${l.clicks} clicks|"></strong>
+<span th:text="${l.isPrivate ? 'Private' : 'Public'}"></span>
+<span class="muted" th:text="|Created ${#strings.substring(l.createdAt.toString(),0,10)} · ${l.expiryLabel()}|"></span></div>
+<div class="actions" th:unless="${section=='admin'}">
+<button class="light copy" th:attr="data-copy=${l.shortUrl}">Copy</button>
+<a class="btn light" th:href="@{/analytics(id=${l.id})}">Analytics</a>
+<a class="btn light" th:if="${l.status()=='Active'}" th:href="@{/s/{code}/qr(code=${l.shortCode})}" download>QR code</a>
+<a class="btn light" th:href="@{/links/{id}/edit(id=${l.id})}">Edit</a>
+<form th:action="@{/links/{id}/delete(id=${l.id})}" method="post" data-confirm="Delete this link permanently?"><button class="plain danger">Delete</button></form></div>
+<form class="actions" th:if="${section=='admin'}" th:action="@{/admin/links/{id}(id=${l.id})}" method="post" data-confirm="Change moderation status?">
+<button name="active" th:value="${l.blocked}" th:text="${l.blocked ? 'Unblock link' : 'Block link'}"></button></form>
+</th:block></article>
+<div class="row" th:if="${records.pages()>1}">
+<a th:if="${search.page>0}" th:href="@{__${path}__(page=${search.page - 1},q=${search.q},filter=${search.filter},sort=${search.sort})}">Previous</a>
+<span th:text="|Page ${search.page + 1} of ${records.pages()}|"></span>
+<a th:if="${search.page+1<records.pages()}" th:href="@{__${path}__(page=${search.page + 1},q=${search.q},filter=${search.filter},sort=${search.sort})}">Next</a></div>
+</section>
+</main></body></html>

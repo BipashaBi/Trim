@@ -1,0 +1,3 @@
+Checking assertions against 6 URL(s), 18 total run(s)
+
+All results processed!
