@@ -44,10 +44,13 @@ export function buildPages(env, out) {
     .replace('<!-- repository link -->',link(repo,'GitHub','btn'))
     .replace('<!-- architecture link -->',link(repo + '/blob/HEAD/docs/architecture.md','See sequence diagrams','more'))
     .replace('<!-- performance link -->',link(repo + '/blob/HEAD/docs/performance.md','Read the test results','more'))
-  if (app) html = html.replace('class="btn primary" href="#tour">Explore Trim','class="btn" href="#tour">Product tour')
-    .replace('<!-- app link -->',link(app,'Open Trim','btn primary'))
-    .replace(/<a class="btn design"[^>]*>How it works<\/a>/,'')
-  const assets = ['mark.svg','network.svg','showcase.css','showcase.js','desktop.png','mobile.png','dashboard.png']
+    html = html.replace(
+    '<!-- app link -->',
+    app
+      ? link(app, 'Open Trim', 'btn primary')
+      : '<a class="btn primary" href="#benchmarks">Benchmarks</a>'
+  )
+  const assets = ['mark.svg', 'network.svg', 'showcase.css']
   const allowed = [...assets,'index.html','trim-share.png','sitemap.xml','.nojekyll']
   mkdirSync(out,{recursive:true})
   if (readdirSync(out,{withFileTypes:true}).some(file => !file.isFile() || !allowed.includes(file.name)))
